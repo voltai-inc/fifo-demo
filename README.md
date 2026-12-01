@@ -16,7 +16,7 @@ missing.
 
 ## The design
 
-![sync_fifo block diagram: producer and consumer on valid/ready handshakes, an 8-slot storage array with write and read pointers, an item count, and the control equations](docs/sync_fifo.svg)
+![sync_fifo block diagram: producer and consumer on valid/ready handshakes, an 8-slot storage array holding four items, with write and read pointers and an item count](docs/sync_fifo.svg)
 
 [`rtl/sync_fifo.sv`](rtl/sync_fifo.sv) holds up to 8 items of 8 bits, with
 valid/ready handshakes on both sides:
