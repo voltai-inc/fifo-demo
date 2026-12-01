@@ -1,0 +1,3 @@
+// The design, then the checker bound into it.
+../../rtl/sync_fifo.sv
+sync_fifo_checker.sv

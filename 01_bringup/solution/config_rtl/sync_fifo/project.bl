@@ -1,0 +1,22 @@
+# ============================================================================
+# bitlevel project — sync_fifo
+#
+#   bitlevel-compile project.bl -v > compile.log 2>&1     # build .bitlevel_cache
+#   bitlevel-analyze .bitlevel_cache --results-dir out/ --timeout 5m
+#
+# Recompile after ANY change to the RTL, this file, files.fl or directives.txt.
+# Compiling wipes and rebuilds .bitlevel_cache/ in place — never delete it by
+# hand, and never run two compiles or analyzes from this directory at once.
+#
+# Comments must start the line: a trailing "# …" becomes part of the value.
+# ============================================================================
+
+# The module verification starts from. Its defaults (DATA_W=8, DEPTH=8) are a
+# real configuration, so no parameter is pinned here.
+top:        sync_fifo
+
+# RTL file list. See files.fl.
+files:      files.fl
+
+# The environment contract: the clock and the reset. See directives.txt.
+directives: directives.txt

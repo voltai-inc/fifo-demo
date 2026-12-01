@@ -1,0 +1,5 @@
+# A bitlevel project: the top module, the files to read, the directives.
+# Paths are relative to this file.
+top: sync_fifo
+files: files.fl
+directives: directives.txt

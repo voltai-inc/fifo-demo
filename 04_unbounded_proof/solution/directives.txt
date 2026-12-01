@@ -1,0 +1,14 @@
+# ============================================================================
+# Directives for sync_fifo — the environment contract.
+# ============================================================================
+
+# ---- clock -----------------------------------------------------------------
+#   Every always_ff in sync_fifo.sv is clocked by `posedge clk`, a top-level
+#   input. One clock.
+clock clk
+
+# ---- reset -----------------------------------------------------------------
+#   Active low: the RTL resets on `negedge rst_n` / `if (!rst_n)`. One cycle of
+#   reset is enough: the pointers and the count are reset directly, and the
+#   storage array has no reset (only slots holding items are ever read).
+reset rst_n -active 0

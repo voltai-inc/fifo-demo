@@ -1,0 +1,7 @@
+# Property roles for the --prove run. Covers are witnessed by the plain
+# bench (../project.bl), so they stay out of this one.
+exclude -covers *
+# Every assertion of the checker is in the induction set: the targets, and
+# any lemma named ast_LEM_* that strengthening adds.
+exclude -asserts *
+assert sync_fifo.checker_inst.ast_*

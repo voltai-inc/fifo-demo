@@ -1,0 +1,6 @@
+# The production configuration: a 64-deep FIFO. The RTL and the checker are
+# the same as in step 2; only the parameter changes.
+top: sync_fifo
+files: files.fl
+directives: directives.txt
+parameters: DEPTH=64

@@ -1,0 +1,10 @@
+# Written by bitlevel-compile / bitlevel-analyze beside each project file
+.bitlevel_cache/
+.bitlevel.lock
+.bitlevel.debugger
+.bitlevel/
+.analyze_event_journal
+.compile_event_journal
+.worker-*.log
+out/
+*.log

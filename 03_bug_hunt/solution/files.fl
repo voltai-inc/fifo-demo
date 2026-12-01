@@ -1,0 +1,3 @@
+// The fixed design (the shared RTL), then the step 2 checker.
+../../rtl/sync_fifo.sv
+sync_fifo_checker.sv

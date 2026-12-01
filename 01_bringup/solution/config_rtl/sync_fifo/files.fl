@@ -1,0 +1,12 @@
+# ============================================================================
+# RTL file list for sync_fifo. Paths are relative to this file's directory.
+# The design has no packages and no `include, so the list is just the DUT and
+# the checker.
+# ============================================================================
+
+# ---- the DUT ----------------------------------------------------------------
+../../rtl/sync_fifo.sv
+
+# ---- checkers ---------------------------------------------------------------
+#   Bound checker module and its bind statement.
+sync_fifo_checker.sv

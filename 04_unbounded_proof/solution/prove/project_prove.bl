@@ -1,0 +1,8 @@
+# The strengthening bench: the same design and checker as ../project.bl, run
+# under --prove (whole-set induction). It lives in its own directory because
+# a compile writes its cache beside the .bl, and this one must not replace
+# the plain bench's cache.
+top: sync_fifo
+files: ../files.fl
+directives: ../directives.txt prove.txt
+parameters: DEPTH=64

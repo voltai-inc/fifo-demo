@@ -1,0 +1,3 @@
+// The design under test (this step's copy), then the step 2 checker.
+sync_fifo.sv
+sync_fifo_checker.sv
