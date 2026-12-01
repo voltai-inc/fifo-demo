@@ -34,7 +34,7 @@ valid/ready handshakes on both sides:
 | Step | Ask Claude |
 |---|---|
 | [1. Bring-up](01_bringup/) | `/voltai-setup sync_fifo` |
-| [2. Assertions](02_assertions/) | `Run the bench in 02_assertions/exercise and explain the results.` |
+| [2. Assertions](02_assertions/) | `Run the bench in 02_assertions/exercise and explain the results.`, then ask for one more check (in the step's README) |
 | [3. Bug hunt](03_bug_hunt/) | `Run the bench in 03_bug_hunt/exercise and debug anything that fails.` |
 | [4. Unbounded proof](04_unbounded_proof/) | `Run the bench in 04_unbounded_proof/exercise and explain the results.`, then `Strengthen ast_data_integrity until it is fully proven.` |
 

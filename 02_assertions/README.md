@@ -1,7 +1,9 @@
 # Step 2: Assertions
 
-**Scenario:** a verification engineer has replaced the step 1 covers with a property
-checker. Run it and find out what it proves.
+**Scenario:** your agent has proposed a property checker for `sync_fifo`,
+based on its spec (the behaviour listed in the top-level README), to replace
+the step 1 covers. Review the proposal: run it, find out what it proves, and
+ask for a check it is missing.
 
 [`exercise/`](exercise/) is a complete bench: the same clock and reset as
 step 1, the design from `rtl/`, and
@@ -15,12 +17,21 @@ model of how many items the FIFO should hold.
 Run the bench in 02_assertions/exercise and explain the results.
 ```
 
+Then ask for a check the proposal is missing:
+
+```text
+Add a check that an item pushed into an empty FIFO is on out_data on the
+next cycle. Prove it, and tell me whether the checker already covered it.
+```
+
 ## What to look for
 
 - What each assertion in the checker says, in plain words.
 - The verdict of each one, and what that verdict proves: for some number of
   cycles, or for all time?
 - The `vacuity@N` note beside each pass.
+- The check Claude adds: does the assertion say what you asked, is it proven,
+  and is it something the other checks didn't already cover?
 
 ## Questions to ask Claude
 
