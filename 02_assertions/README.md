@@ -1,6 +1,6 @@
 # Step 2: Assertions
 
-**Scenario:** your DV team has replaced the step 1 covers with a property
+**Scenario:** a verification engineer has replaced the step 1 covers with a property
 checker. Run it and find out what it proves.
 
 [`exercise/`](exercise/) is a complete bench: the same clock and reset as
