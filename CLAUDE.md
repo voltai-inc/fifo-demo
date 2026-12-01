@@ -28,5 +28,6 @@ you would on a design you have never seen.
 
 ## Setup
 
-`bitlevel-compile` and `bitlevel-analyze` must be on `PATH`. If they are not,
-tell the trainee to set it up (top-level README, Setup) before going further.
+bitlevel and the Voltai skills are installed for the trainee. If
+`bitlevel-compile --check-installation` fails, or a skill is missing, stop and
+tell the trainee to ask their instructor; don't try to install anything.

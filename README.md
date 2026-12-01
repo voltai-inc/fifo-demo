@@ -4,21 +4,15 @@ Learn bitlevel in four steps by verifying a small FIFO with Claude Code.
 
 ## Setup
 
-1. Put bitlevel on your `PATH` and check it:
+bitlevel and the Voltai skills come installed. Start Claude Code at the
+repository root, and do all four steps in that one session:
 
-   ```bash
-   export PATH=/path/to/bitlevel/release:$PATH
-   bitlevel-compile --check-installation
-   ```
+```bash
+cd fifo-demo && claude
+```
 
-2. Install Claude Code with the Voltai skills `bitlevel`, `voltai-setup` and
-   `strengthening`.
-3. Start Claude Code at the repository root, and do all four steps in that
-   one session:
-
-   ```bash
-   cd fifo-demo && claude
-   ```
+Step 1 checks the installation first, and stops with a report if anything is
+missing.
 
 ## The design
 
