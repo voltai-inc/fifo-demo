@@ -4,7 +4,7 @@ Learn bitlevel in four steps by verifying a small FIFO with Claude Code.
 
 ## Setup
 
-1. Put bitlevel 0.8.0 on your `PATH` and check it:
+1. Put bitlevel on your `PATH` and check it:
 
    ```bash
    export PATH=/path/to/bitlevel/release:$PATH
