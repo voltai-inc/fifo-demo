@@ -9,7 +9,8 @@ size.
 ## What to ask
 
 ```text
-Run the bench in 04_unbounded_proof/exercise and explain the results.
+Run the bench in 04_unbounded_proof/exercise with a 4-minute timeout and
+explain the results.
 ```
 
 Some checks that step 2 proved at depth 8 will not be proven here. Then:
