@@ -33,18 +33,21 @@ Verdicts: PASS 5 · COVERED 1
   finds a trace where each check's condition holds (`vacuity@N`: at cycle N).
   For `ast_out_stable` that is cycle 2: push at 0, stall at 1, and `|=>` looks
   one cycle on.
-- **The added check.** One way to write it:
-
-  ```systemverilog
-  ast_fall_through: assert property (
-      push && !out_valid |=> out_valid && out_data == $past(in_data));
-  ```
-
-  It is proven in about a second (`vacuity@1`: push into the empty FIFO at
-  0, on offer at 1). It is new: `ast_data_integrity` says the right item
-  comes out, in order, but not *when* it is first on offer, and
-  `ast_out_valid` says only that something is on offer. Neither rules out a
-  FIFO that adds a cycle of read latency.
 - **Against simulation.** A simulation checks the traces its stimulus
   produces. This proof covers every input sequence, so there is no coverage
   question left for these checks.
+
+## Bonus: the added check
+
+One way to write it:
+
+```systemverilog
+ast_fall_through: assert property (
+    push && !out_valid |=> out_valid && out_data == $past(in_data));
+```
+
+It is proven in about a second (`vacuity@1`: push into the empty FIFO at
+0, on offer at 1). It is new: `ast_data_integrity` says the right item
+comes out, in order, but not *when* it is first on offer, and
+`ast_out_valid` says only that something is on offer. Neither rules out a
+FIFO that adds a cycle of read latency.
