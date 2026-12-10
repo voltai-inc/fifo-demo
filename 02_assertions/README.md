@@ -32,14 +32,19 @@ Run the bench in 02_assertions/exercise and explain the results.
   through.
 - How is this different from running the same checks in simulation?
 
-## Bonus: ask for a missing check
+## Bonus: liveness
+
+Every check in the bench is a safety property: something bad never happens.
+Ask about the other kind:
 
 ```text
-Add a check that an item pushed into an empty FIFO is on out_data on the
-next cycle. Prove it, and tell me whether the checker already covered it.
+What liveness properties can be added to this checker? What fairness
+assumptions do they need?
 ```
 
-Does the assertion Claude writes say what you asked? Is it proven? Did the
-other checks already cover it?
+What does each property promise, in plain words? Does it pass without a
+fairness assumption? If not, what does the trace show, and is that the
+design's fault or the environment's? Do the new properties catch anything
+the safety checks miss?
 
 Compare afterwards: [`solution/README.md`](solution/README.md).

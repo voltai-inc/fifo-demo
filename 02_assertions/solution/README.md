@@ -37,17 +37,34 @@ Verdicts: PASS 5 · COVERED 1
   produces. This proof covers every input sequence, so there is no coverage
   question left for these checks.
 
-## Bonus: the added check
+## Bonus: liveness
 
-One way to write it:
+Two liveness properties fit the spec:
 
 ```systemverilog
-ast_fall_through: assert property (
-    push && !out_valid |=> out_valid && out_data == $past(in_data));
+// A waiting producer is eventually accepted.
+ast_live_accept: assert property (in_valid |-> s_eventually in_ready);
+// The watched item is eventually delivered.
+ast_live_deliver: assert property (tracking |-> s_eventually (ahead == 0 && pop));
 ```
 
-It is proven in about a second (`vacuity@1`: push into the empty FIFO at
-0, on offer at 1). It is new: `ast_data_integrity` says the right item
-comes out, in order, but not *when* it is first on offer, and
-`ast_out_valid` says only that something is on offer. Neither rules out a
-FIFO that adds a cycle of read latency.
+- **Without a fairness assumption both fail**, each with a loop: the
+  consumer never reads, the FIFO fills, and the producer waits forever
+  (`ast_live_accept`, an 11-cycle loop) or the watched item is never
+  delivered (`ast_live_deliver`, a 4-cycle loop). That is the environment's
+  fault, not the design's: no FIFO can make progress if nothing ever reads
+  it. The fix goes in the bench, not the RTL.
+- **The fairness assumption** says the consumer is ready infinitely often:
+
+  ```systemverilog
+  asm_consumer_fair: assume property (s_eventually out_ready);
+  ```
+
+  With it, both properties pass in seconds (`klive` and `lic3`), and the
+  five safety checks still pass. Like any assumption, it narrows what is
+  checked: the bench now says nothing about a consumer that stops reading
+  for good.
+- **Nothing new is caught.** `ast_in_ready` already fixes `in_ready` on every
+  cycle, so a FIFO that starves its producer fails that safety check first.
+  A precise safety check can imply liveness; here the liveness properties
+  state the promise directly rather than adding coverage.
